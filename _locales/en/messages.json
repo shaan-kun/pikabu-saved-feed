@@ -1,0 +1,99 @@
+{
+  "extName": {
+    "message": "Pikabu Saved Feed"
+  },
+  "extDescription": {
+    "message": "Mixes saved Pikabu posts into the feed."
+  },
+  "fabLabel": {
+    "message": "Saved"
+  },
+  "fabTitle": {
+    "message": "Saved in feed"
+  },
+  "fabAria": {
+    "message": "Saved feed settings"
+  },
+  "panelTitle": {
+    "message": "Saved in feed"
+  },
+  "closeAria": {
+    "message": "Close"
+  },
+  "enabledLabel": {
+    "message": "Mix into feed"
+  },
+  "frequencyLabel": {
+    "message": "Frequency"
+  },
+  "frequencyRangeAria": {
+    "message": "How many saved posts to add per 8 feed posts"
+  },
+  "frequencyNote_one": {
+    "message": "$count$ saved post per 8 feed posts",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "frequencyNote_other": {
+    "message": "$count$ saved posts per 8 feed posts",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewAria": {
+    "message": "Page layout with feed posts and saved posts"
+  },
+  "statusLoading": {
+    "message": "Loading…"
+  },
+  "statusDisabled": {
+    "message": "Disabled. Saved posts are not mixed into the feed."
+  },
+  "statusWaiting": {
+    "message": "Waiting for page data…"
+  },
+  "statusError": {
+    "message": "Loading error: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoSaved": {
+    "message": "No saved posts. Check that you are logged in."
+  },
+  "statusFetching": {
+    "message": "Loading saved posts…"
+  },
+  "statusIdle": {
+    "message": "Saved posts are not loaded yet."
+  },
+  "statusStats": {
+    "message": "Saved: $available$ · mixed in: $injected$",
+    "placeholders": {
+      "available": {
+        "content": "$1"
+      },
+      "injected": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusStatsDone": {
+    "message": "Saved: $available$ · mixed in: $injected$ · all loaded",
+    "placeholders": {
+      "available": {
+        "content": "$1"
+      },
+      "injected": {
+        "content": "$2"
+      }
+    }
+  }
+}

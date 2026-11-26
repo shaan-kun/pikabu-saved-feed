@@ -1,0 +1,115 @@
+{
+  "extName": {
+    "message": "Сохранённые в ленте Пикабу"
+  },
+  "extDescription": {
+    "message": "Подмешивает сохранённые посты Пикабу в динамическую ленту."
+  },
+  "fabLabel": {
+    "message": "Сохр."
+  },
+  "fabTitle": {
+    "message": "Сохранённые в ленте"
+  },
+  "fabAria": {
+    "message": "Настройки сохранённых в ленте"
+  },
+  "panelTitle": {
+    "message": "Сохранённые в ленте"
+  },
+  "closeAria": {
+    "message": "Закрыть"
+  },
+  "enabledLabel": {
+    "message": "Подмешивать в ленту"
+  },
+  "frequencyLabel": {
+    "message": "Частота"
+  },
+  "frequencyRangeAria": {
+    "message": "Сколько сохранённых постов добавлять на каждые 8 постов ленты"
+  },
+  "frequencyNote_one": {
+    "message": "$count$ сохранённый пост на 8 постов ленты",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "frequencyNote_few": {
+    "message": "$count$ сохранённых поста на 8 постов ленты",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "frequencyNote_many": {
+    "message": "$count$ сохранённых постов на 8 постов ленты",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "frequencyNote_other": {
+    "message": "$count$ сохранённых постов на 8 постов ленты",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewAria": {
+    "message": "Схема страницы с постами ленты и сохранёнными постами"
+  },
+  "statusLoading": {
+    "message": "Загружаю…"
+  },
+  "statusDisabled": {
+    "message": "Выключено. Сохранённые посты не подмешиваются."
+  },
+  "statusWaiting": {
+    "message": "Ожидаю данные от страницы…"
+  },
+  "statusError": {
+    "message": "Ошибка загрузки: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoSaved": {
+    "message": "Сохранённых постов нет. Проверьте, что вы вошли в аккаунт."
+  },
+  "statusFetching": {
+    "message": "Загружаю сохранённые…"
+  },
+  "statusIdle": {
+    "message": "Сохранённые посты ещё не загружены."
+  },
+  "statusStats": {
+    "message": "Сохранённых: $available$ · подмешано: $injected$",
+    "placeholders": {
+      "available": {
+        "content": "$1"
+      },
+      "injected": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusStatsDone": {
+    "message": "Сохранённых: $available$ · подмешано: $injected$ · все загружены",
+    "placeholders": {
+      "available": {
+        "content": "$1"
+      },
+      "injected": {
+        "content": "$2"
+      }
+    }
+  }
+}
