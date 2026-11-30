@@ -2,13 +2,13 @@
 
 [Русский](./README.md)
 
-A Firefox extension that mixes posts from the [Pikabu](https://pikabu.ru) "Saved" section into algorithmic feeds. This extension is not official, and the author is not affiliated with the Pikabu development team in any way.
+A Firefox and Chrome (Chromium) extension that mixes posts from the [Pikabu](https://pikabu.ru) "Saved" section into algorithmic feeds. This extension is not official, and the author is not affiliated with the Pikabu development team in any way.
 
 Plenty of saved posts that will never be read! Empty your saved folder and doomscroll with purpose!
 
 ### Status
 
-The project is in open testing. Version 0.1.0 is the release build. Saved posts are mixed into the first server-rendered feed batch and into the subsequent AJAX pages. The available options are mixing frequency and an on/off switch. The UI is localized into English and Russian.
+The project is in open testing. Version 0.1.1 is the release build. Saved posts are mixed into the first server-rendered feed batch and into the subsequent AJAX pages. The available options are mixing frequency and an on/off switch. The UI is localized into English and Russian. The Chrome build is produced from the same source and requires Chrome 111 or newer.
 
 ### How it works
 
@@ -31,44 +31,62 @@ The panel appears in the bottom-left corner on feed pages.
 - **Mix into feed** — enable or disable.
 - **Frequency** — a slider from 1 to 8: how many saved posts to add per 8 feed posts (1 by default). Below the slider is an explanation and a mini preview of the page.
 
-Saved posts are mixed only into the main feeds: Hot, New, Best, and Subscriptions. Profiles, communities, search, and other feeds are not affected. Settings are stored in `browser.storage.local` and synced across tabs.
+Saved posts are mixed only into the main feeds: Hot, New, Best, and Subscriptions. Profiles, communities, search, and other feeds are not affected. Settings are stored in the extension's local storage (`browser.storage.local` in Firefox, `chrome.storage.local` in Chrome) and synced across tabs.
 
 ### Localization
 
 English is the default language. If the browser language is Russian, the UI, name, and description of the extension are automatically shown in Russian. The strings live in `_locales/en/messages.json` and `_locales/ru/messages.json`.
 
-### Development setup
+### Installation
+
+**Firefox**
+
+If the extension is published, install it from addons.mozilla.org. For a temporary install:
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click "Load Temporary Add-on…".
-3. Select `manifest.json` from this folder.
+3. Select `manifest.json` from the repository root.
 
-Or use `web-ext`:
+**Chrome and Chromium**
+
+If the extension is published, install it from the Chrome Web Store. Before publication, or for testing:
 
 ```bash
-npx web-ext run --source-dir .
+npm run build
+```
+
+1. Open `chrome://extensions`.
+2. Enable "Developer mode".
+3. Click "Load unpacked" and select the `dist/chrome` folder.
+
+Chrome 111 or newer is required: older versions do not support content scripts in the `MAIN` world.
+
+### Development setup
+
+```bash
+npm run build
+npx web-ext run --source-dir dist/firefox
 ```
 
 ### Release build
 
 ```bash
-npx web-ext lint --source-dir .
-npx web-ext build \
-  --source-dir . \
-  --artifacts-dir web-ext-artifacts \
-  --ignore-files "docs" "docs/**" "store" "store/**" "test" "test/**" "web-ext-artifacts" "web-ext-artifacts/**"
+npm run build
+npx web-ext lint --source-dir dist/firefox
+npx web-ext sign --source-dir dist/firefox --api-key=... --api-secret=... --channel=listed
 ```
 
-The resulting `.zip` will appear in `web-ext-artifacts/`. To publish on AMO:
+`npm run build` builds both variants and creates the archives:
 
-```bash
-npx web-ext sign --source-dir . --api-key=... --api-secret=... --channel=listed
-```
+- `web-ext-artifacts/pikabu-saved-feed-firefox-<version>.zip` — for AMO;
+- `web-ext-artifacts/pikabu-saved-feed-chrome-<version>.zip` — for the Chrome Web Store.
+
+Shared settings live in `manifest.json` (Firefox), Chrome-specific overrides live in `manifest.chrome.json`. The `scripts/build.mjs` builder merges them and drops keys that Chrome does not support.
 
 ### Tests
 
 ```bash
-node --test test/*.test.js
+npm test
 ```
 
 ### License

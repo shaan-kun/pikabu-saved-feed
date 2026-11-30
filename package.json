@@ -1,0 +1,12 @@
+{
+  "name": "pikabu-saved-feed",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Mixes saved Pikabu posts into the feed.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "lint:firefox": "npx web-ext lint --source-dir dist/firefox"
+  }
+}

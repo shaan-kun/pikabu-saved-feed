@@ -4,6 +4,9 @@
 (() => {
   "use strict";
 
+  // Firefox exposes `browser`, Chrome exposes `chrome`.
+  const api = globalThis.browser ?? globalThis.chrome;
+
   const core = globalThis.PSF_CORE;
   if (!core) {
     console.warn(
@@ -22,7 +25,7 @@
   const STORAGE_KEY = "psfSettings";
   const CSS_ID = "psf-style";
   const ROOT_ID = "psf-root";
-  const UI_LOCALE = browser.i18n.getUILanguage() || "en";
+  const UI_LOCALE = api.i18n.getUILanguage() || "en";
   const pluralRules =
     typeof Intl !== "undefined" && Intl.PluralRules
       ? new Intl.PluralRules(UI_LOCALE)
@@ -43,7 +46,7 @@
   const controls = {};
 
   function t(key, substitutions) {
-    return browser.i18n.getMessage(key, substitutions) || key;
+    return api.i18n.getMessage(key, substitutions) || key;
   }
 
   function frequencyNote(count) {
@@ -54,8 +57,8 @@
         : "other";
 
     return (
-      browser.i18n.getMessage(`frequencyNote_${category}`, [String(count)]) ||
-      browser.i18n.getMessage("frequencyNote_other", [String(count)]) ||
+      api.i18n.getMessage(`frequencyNote_${category}`, [String(count)]) ||
+      api.i18n.getMessage("frequencyNote_other", [String(count)]) ||
       String(count)
     );
   }
@@ -97,7 +100,7 @@
 
   async function loadSettings() {
     try {
-      const stored = await browser.storage.local.get(STORAGE_KEY);
+      const stored = await api.storage.local.get(STORAGE_KEY);
       settings = sanitizeSettings(stored[STORAGE_KEY]);
     } catch (error) {
       console.warn("[pikabu-saved-feed] failed to read settings", error);
@@ -109,7 +112,7 @@
     renderStatus();
 
     try {
-      await browser.storage.local.set({ [STORAGE_KEY]: { ...settings } });
+      await api.storage.local.set({ [STORAGE_KEY]: { ...settings } });
     } catch (error) {
       console.warn("[pikabu-saved-feed] failed to save settings", error);
     }
@@ -526,7 +529,7 @@
     }
   });
 
-  browser.storage.onChanged.addListener((changes, area) => {
+  api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !changes[STORAGE_KEY]) {
       return;
     }
